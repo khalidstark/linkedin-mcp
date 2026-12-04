@@ -202,7 +202,7 @@ LinkedIn invalidates sessions if you log in elsewhere, change passwords, or trig
 LinkedIn occasionally ships UI changes that break selectors. Run with `npm run dev` to see Playwright errors in the terminal, and open an issue with the failing tool and a redacted screenshot if you can.
 
 **"Browser closed unexpectedly" errors**
-Usually means another `linkedin-mcp` instance is already holding the profile lock. Make sure only one Claude session is running, or kill stray `chromium` processes.
+Usually means the Chromium window was closed by hand while a tool was running. Leave the window open until the tool returns; the next tool call launches a fresh browser. If it keeps happening, kill stray `chromium` processes and restart the MCP client.
 
 ---
 
