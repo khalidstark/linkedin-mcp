@@ -3,6 +3,8 @@ import path from "path";
 import { Page } from "playwright";
 import { getBrowser, saveSession } from "./browser.js";
 
+const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif"];
+
 function requireText(value: string, label: string): void {
   if (!value.trim()) {
     throw new Error(`${label} must not be empty`);
@@ -222,6 +224,9 @@ export async function linkedinCreateImagePost(text: string, imagePath: string): 
   }
   if (!fs.existsSync(imagePath) || !fs.statSync(imagePath).isFile()) {
     throw new Error(`Image file not found: ${imagePath}`);
+  }
+  if (!IMAGE_EXTENSIONS.includes(path.extname(imagePath).toLowerCase())) {
+    throw new Error(`Unsupported image type: ${imagePath} (use jpg, png or gif)`);
   }
   const { page } = await getBrowser();
   try {
