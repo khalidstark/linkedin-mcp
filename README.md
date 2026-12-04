@@ -46,7 +46,7 @@ Built with [Playwright](https://playwright.dev) for browser automation and the o
 | `linkedin_create_text_post` | Publish a plain text post | `text` |
 | `linkedin_create_image_post` | Publish a post with a local image | `text`, `imagePath` (absolute path) |
 
-Inputs are checked before the browser opens: empty or whitespace-only text fields, an `issueDate` that is not a valid `MM/YYYY`, a `credentialUrl` that is not a full URL, and an `imagePath` that is not absolute does not point to an existing file, or is not a jpg, png or gif are rejected with an error message.
+Inputs are checked before the browser opens: empty or whitespace-only text fields, an `issueDate` that is not a valid `MM/YYYY`, a `credentialUrl` that is not a full URL, and or an `imagePath` that is not absolute, does not point to an existing file, or is not a jpg, png or gif are rejected with an error message.
 
 ---
 
@@ -198,8 +198,8 @@ Solve it manually in the Chromium window that `linkedin_login` opens. The sessio
 **Session keeps expiring**
 LinkedIn invalidates sessions if you log in elsewhere, change passwords, or trigger security alerts. Delete `~/.linkedin-mcp-session` and call `linkedin_login` again.
 
-**A tool returns "must not be empty", "Invalid issueDate", "Invalid credentialUrl" or "Image file not found"**
-The input failed validation before the browser opened. Pass non-blank text, a date as `MM/YYYY` (for example `06/2024`), a full URL including `https://`, and an absolute path to an existing image file.
+**A tool returns "must not be empty", "Invalid issueDate", "Invalid credentialUrl", "Image file not found" or "Unsupported image type"**
+The input failed validation before the browser opened. Pass non-blank text, a date as `MM/YYYY` (for example `06/2024`), a full URL including `https://`, and an absolute path to an existing jpg, png or gif file.
 
 **A tool runs but the profile doesn't update**
 LinkedIn occasionally ships UI changes that break selectors. Run with `npm run dev` to see Playwright errors in the terminal, and open an issue with the failing tool and a redacted screenshot if you can.
