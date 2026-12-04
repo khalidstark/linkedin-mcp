@@ -121,6 +121,13 @@ export async function linkedinAddCertification(cert: {
   if (cert.issueDate && !/^(0?[1-9]|1[0-2])\/\d{4}$/.test(cert.issueDate)) {
     throw new Error(`Invalid issueDate "${cert.issueDate}": expected MM/YYYY`);
   }
+  if (cert.credentialUrl) {
+    try {
+      new URL(cert.credentialUrl);
+    } catch {
+      throw new Error(`Invalid credentialUrl "${cert.credentialUrl}": expected a full URL`);
+    }
+  }
   const { page } = await getBrowser();
   try {
     await page.goto("https://www.linkedin.com/in/me/details/certifications/", {
