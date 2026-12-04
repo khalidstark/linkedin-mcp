@@ -41,9 +41,12 @@ function loadSession(): string | undefined {
 export async function saveSession(): Promise<void> {
   if (!context) return;
   if (!fs.existsSync(SESSION_DIR)) {
-    fs.mkdirSync(SESSION_DIR, { recursive: true });
+    fs.mkdirSync(SESSION_DIR, { recursive: true, mode: 0o700 });
   }
-  await context.storageState({ path: path.join(SESSION_DIR, "state.json") });
+  const sessionFile = path.join(SESSION_DIR, "state.json");
+  await context.storageState({ path: sessionFile });
+  // The file holds login cookies, so keep it readable by the owner only.
+  fs.chmodSync(sessionFile, 0o600);
 }
 
 export async function closeBrowser(): Promise<void> {
