@@ -50,12 +50,17 @@ export async function saveSession(): Promise<void> {
 }
 
 export async function closeBrowser(): Promise<void> {
-  if (context) {
-    await context.close();
+  try {
+    if (context) {
+      await context.close();
+    }
+  } finally {
+    // Always close the browser, even if closing the context failed.
     context = null;
-  }
-  if (browser) {
-    await browser.close();
-    browser = null;
+    if (browser) {
+      const b = browser;
+      browser = null;
+      await b.close();
+    }
   }
 }
