@@ -1,4 +1,5 @@
 import fs from "fs";
+import path from "path";
 import { Page } from "playwright";
 import { getBrowser, saveSession } from "./browser.js";
 
@@ -216,6 +217,9 @@ export async function linkedinCreateTextPost(text: string): Promise<string> {
 
 export async function linkedinCreateImagePost(text: string, imagePath: string): Promise<string> {
   requireText(text, "Post text");
+  if (!path.isAbsolute(imagePath)) {
+    throw new Error(`imagePath must be an absolute path: ${imagePath}`);
+  }
   if (!fs.existsSync(imagePath) || !fs.statSync(imagePath).isFile()) {
     throw new Error(`Image file not found: ${imagePath}`);
   }
