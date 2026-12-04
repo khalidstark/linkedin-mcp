@@ -198,6 +198,9 @@ Solve it manually in the Chromium window that `linkedin_login` opens. The sessio
 **Session keeps expiring**
 LinkedIn invalidates sessions if you log in elsewhere, change passwords, or trigger security alerts. Delete `~/.linkedin-mcp-session` and call `linkedin_login` again.
 
+**A tool returns "must not be empty", "Invalid issueDate", "Invalid credentialUrl" or "Image file not found"**
+The input failed validation before the browser opened. Pass non-blank text, a date as `MM/YYYY` (for example `06/2024`), a full URL including `https://`, and an absolute path to an existing image file.
+
 **A tool runs but the profile doesn't update**
 LinkedIn occasionally ships UI changes that break selectors. Run with `npm run dev` to see Playwright errors in the terminal, and open an issue with the failing tool and a redacted screenshot if you can.
 
