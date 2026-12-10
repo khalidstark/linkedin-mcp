@@ -197,19 +197,9 @@ export async function linkedinCreateTextPost(text: string): Promise<string> {
     await page.goto("https://www.linkedin.com/feed/", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(2000);
 
-    // Open the post composer
-    await page.locator(".share-box-feed-entry__trigger").first().click();
-    await page.waitForTimeout(1500);
+    await openComposer(page);
 
-    // Type into the Quill rich-text editor (fill() doesn't work on contenteditable)
-    const editor = page.locator(".ql-editor").first();
-    await editor.click();
-    await page.keyboard.type(text);
-    await page.waitForTimeout(500);
-
-    // Post
-    await page.locator('button.share-actions__primary-action').click();
-    await page.waitForTimeout(3000);
+    await typeAndPublish(page, text);
 
     return "Text post published successfully.";
   } finally {
@@ -233,9 +223,7 @@ export async function linkedinCreateImagePost(text: string, imagePath: string): 
     await page.goto("https://www.linkedin.com/feed/", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(2000);
 
-    // Open the post composer
-    await page.locator(".share-box-feed-entry__trigger").first().click();
-    await page.waitForTimeout(1500);
+    await openComposer(page);
 
     // Click the media/image button in the toolbar
     const mediaBtn = page.locator('button[aria-label*="media"], button[aria-label*="image"], button[aria-label*="photo"]').first();
@@ -254,20 +242,28 @@ export async function linkedinCreateImagePost(text: string, imagePath: string): 
       await page.waitForTimeout(1000);
     }
 
-    // Type caption into the editor
-    const editor = page.locator(".ql-editor").first();
-    await editor.click();
-    await page.keyboard.type(text);
-    await page.waitForTimeout(500);
-
-    // Post
-    await page.locator('button.share-actions__primary-action').click();
-    await page.waitForTimeout(3000);
+    await typeAndPublish(page, text);
 
     return "Image post published successfully.";
   } finally {
     await page.close();
   }
+}
+
+async function openComposer(page: Page): Promise<void> {
+  await page.locator(".share-box-feed-entry__trigger").first().click();
+  await page.waitForTimeout(1500);
+}
+
+// Types into the Quill rich-text editor (fill() doesn't work on contenteditable) and posts.
+async function typeAndPublish(page: Page, text: string): Promise<void> {
+  const editor = page.locator(".ql-editor").first();
+  await editor.click();
+  await page.keyboard.type(text);
+  await page.waitForTimeout(500);
+
+  await page.locator("button.share-actions__primary-action").click();
+  await page.waitForTimeout(3000);
 }
 
 async function fillField(page: Page, selector: string, value: string): Promise<void> {
