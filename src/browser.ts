@@ -8,6 +8,11 @@ const SESSION_DIR = path.join(os.homedir(), ".linkedin-mcp-session");
 let browser: Browser | null = null;
 let context: BrowserContext | null = null;
 
+/**
+ * Returns the shared visible browser context (launching the browser and
+ * restoring the saved session if needed) together with a fresh page.
+ * The caller is responsible for closing the page.
+ */
 export async function getBrowser(): Promise<{ context: BrowserContext; page: Page }> {
   if (!browser || !browser.isConnected()) {
     // A previous context belongs to the old (closed) browser, so drop it.
@@ -38,6 +43,7 @@ function loadSession(): string | undefined {
   return undefined;
 }
 
+/** Writes the current context's cookies and storage to the session file. */
 export async function saveSession(): Promise<void> {
   if (!context) return;
   if (!fs.existsSync(SESSION_DIR)) {
@@ -49,6 +55,7 @@ export async function saveSession(): Promise<void> {
   fs.chmodSync(sessionFile, 0o600);
 }
 
+/** Closes the shared context and browser, if open, and forgets them. */
 export async function closeBrowser(): Promise<void> {
   try {
     if (context) {
