@@ -11,6 +11,7 @@ function requireText(value: string, label: string): void {
   }
 }
 
+/** Opens the login page and waits for a manual login, then saves the session. */
 export async function linkedinLogin(): Promise<string> {
   const { page } = await getBrowser();
   try {
@@ -25,6 +26,7 @@ export async function linkedinLogin(): Promise<string> {
   }
 }
 
+/** Reads the name, headline and up to 20 skill entries from the own profile page. */
 export async function linkedinGetProfile(): Promise<string> {
   const { page } = await getBrowser();
   try {
@@ -56,6 +58,7 @@ export async function linkedinGetProfile(): Promise<string> {
   }
 }
 
+/** Replaces the About section text. Throws if the summary is blank. */
 export async function linkedinUpdateSummary(summary: string): Promise<string> {
   requireText(summary, "Summary");
   const { page } = await getBrowser();
@@ -82,6 +85,7 @@ export async function linkedinUpdateSummary(summary: string): Promise<string> {
   }
 }
 
+/** Adds a skill to the profile. Throws if the skill name is blank. */
 export async function linkedinAddSkill(skill: string): Promise<string> {
   requireText(skill, "Skill");
   const { page } = await getBrowser();
@@ -112,6 +116,10 @@ export async function linkedinAddSkill(skill: string): Promise<string> {
   }
 }
 
+/**
+ * Adds a certification. Validates the inputs first: name and issuer must be
+ * non-blank, issueDate must be MM/YYYY and credentialUrl a full URL.
+ */
 export async function linkedinAddCertification(cert: {
   name: string;
   issuer: string;
@@ -167,6 +175,7 @@ export async function linkedinAddCertification(cert: {
   }
 }
 
+/** Replaces the profile headline. Throws if the headline is blank. */
 export async function linkedinUpdateHeadline(headline: string): Promise<string> {
   requireText(headline, "Headline");
   const { page } = await getBrowser();
@@ -190,6 +199,7 @@ export async function linkedinUpdateHeadline(headline: string): Promise<string> 
   }
 }
 
+/** Publishes a text-only post. Throws if the text is blank. */
 export async function linkedinCreateTextPost(text: string): Promise<string> {
   requireText(text, "Post text");
   const { page } = await getBrowser();
@@ -207,6 +217,10 @@ export async function linkedinCreateTextPost(text: string): Promise<string> {
   }
 }
 
+/**
+ * Publishes a post with one image. imagePath must be an absolute path to an
+ * existing jpg, png or gif file; this is checked before the browser opens.
+ */
 export async function linkedinCreateImagePost(text: string, imagePath: string): Promise<string> {
   requireText(text, "Post text");
   if (!path.isAbsolute(imagePath)) {
