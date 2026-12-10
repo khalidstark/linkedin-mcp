@@ -46,7 +46,7 @@ Built with [Playwright](https://playwright.dev) for browser automation and the o
 | `linkedin_create_text_post` | Publish a plain text post | `text` |
 | `linkedin_create_image_post` | Publish a post with a local image | `text`, `imagePath` (absolute path) |
 
-Inputs are checked before the browser opens: empty or whitespace-only text fields, an `issueDate` that is not a valid `MM/YYYY`, a `credentialUrl` that is not a full URL, and or an `imagePath` that is not absolute, does not point to an existing file, or is not a jpg, png or gif are rejected with an error message.
+Inputs are checked before the browser opens: empty or whitespace-only text fields, an `issueDate` that is not a valid `MM/YYYY`, a `credentialUrl` that is not a full URL, or an `imagePath` that is not absolute, does not point to an existing file, or is not a jpg, png or gif are rejected with an error message.
 
 ---
 
