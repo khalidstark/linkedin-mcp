@@ -134,10 +134,14 @@ export async function linkedinAddCertification(cert: {
     throw new Error(`Invalid issueDate "${cert.issueDate}": expected MM/YYYY`);
   }
   if (cert.credentialUrl) {
+    let protocol = "";
     try {
-      new URL(cert.credentialUrl);
+      protocol = new URL(cert.credentialUrl).protocol;
     } catch {
-      throw new Error(`Invalid credentialUrl "${cert.credentialUrl}": expected a full URL`);
+      // protocol stays empty and is rejected below
+    }
+    if (protocol !== "http:" && protocol !== "https:") {
+      throw new Error(`Invalid credentialUrl "${cert.credentialUrl}": expected a full http(s) URL`);
     }
   }
   const { page } = await getBrowser();
