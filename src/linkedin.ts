@@ -5,6 +5,7 @@ import { getBrowser, saveSession } from "./browser.js";
 
 const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif"];
 
+/** Throws an Error naming `label` when `value` is empty or only whitespace. */
 function requireText(value: string, label: string): void {
   if (!value.trim()) {
     throw new Error(`${label} must not be empty`);
@@ -264,6 +265,7 @@ export async function linkedinCreateImagePost(text: string, imagePath: string): 
   }
 }
 
+/** Opens the "Start a post" composer from the feed page. */
 async function openComposer(page: Page): Promise<void> {
   await page.locator(".share-box-feed-entry__trigger").first().click();
   await page.waitForTimeout(1500);
@@ -280,6 +282,7 @@ async function typeAndPublish(page: Page, text: string): Promise<void> {
   await page.waitForTimeout(3000);
 }
 
+/** Fills the first matching field with `value`, skipping it when it is not visible. */
 async function fillField(page: Page, selector: string, value: string): Promise<void> {
   const field = page.locator(selector).first();
   if (await field.isVisible()) {

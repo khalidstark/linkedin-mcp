@@ -35,6 +35,7 @@ export async function getBrowser(): Promise<{ context: BrowserContext; page: Pag
   return { context, page };
 }
 
+/** Returns the saved session file path, or undefined when none exists yet. */
 function loadSession(): string | undefined {
   const sessionFile = path.join(SESSION_DIR, "state.json");
   if (fs.existsSync(sessionFile)) {
